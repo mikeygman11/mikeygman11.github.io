@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Galanaugh | Applied AI Engineer</title>
+<meta name="description" content="Michael Galanaugh, applied AI engineer and data scientist. Production LLM workflows, machine learning and data pipelines, plus personal projects like CardVault.">
+<meta name="claude:search" content="A personal portfolio website for an applied AI engineer and data scientist, with personal projects including a sports card pricing app, a sports Discord bot, a baseball win predictor and a FastAPI user management service. The hero is a transit-map style diagram where each coloured line is a project running from data source to result. Sections cover projects, experience, skills and contact, like a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident personal website for hiring managers, plain and specific
+   IDEA a metro map: every project is a coloured line from raw data to a measured result
+   PICTURE the route map hero, four lines through one Python/Azure interchange, results at the terminals
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
+   TYPE Figtree 800 for display, Figtree for text
+   LAYOUT laptop: title band across the top, map full width beneath; phone: title, stacked lines, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#555c66,#a3abb6);--line:light-dark(#e3e6ea,#262c35);--soft:light-dark(#f4f5f7,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);text-wrap:balance;margin-bottom:24px}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+nav b{font-weight:800;font-size:18px;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding-bottom:12px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:19px;color:var(--mute);max-width:36em;margin-top:18px}
+.me{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.me img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid var(--bg);box-shadow:0 0 0 6px var(--green)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--soft)}
+.btn.solid:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,nav a:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.map{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.fig{position:relative;height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig text.m{font-weight:500;fill:var(--mute)}
+.fig text.k{font-weight:800}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:6px}
+.key span::before{content:"";display:inline-block;width:18px;height:6px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:middle}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;border-left:8px solid var(--c);display:flex;flex-direction:column}
+.case .fig2{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink);margin:14px 0 4px}
+.case .unit{font-size:14px;color:var(--mute);margin-bottom:14px}
+.case p{color:var(--mute)}
+.case dl{margin:0 0 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.case dt{font-weight:700}
+.case dd{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.alt{background:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.feature{background:var(--bg);border-radius:16px;padding:28px;border-top:10px solid var(--green)}
+.feature ul{padding-left:20px;margin:12px 0 16px}
+.feature li{margin-bottom:8px}
+.side{display:flex;flex-direction:column;gap:20px}
+.feature.blue{border-top-color:var(--blue)}
+.gh{background:var(--bg);border-radius:16px;padding:28px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:12px}
+.gh p{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.xp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.stop{position:relative;padding:0 0 26px 34px;border-left:6px solid var(--c,var(--blue));margin-left:9px}
+.stop:last-child{border-left-color:transparent}
+.stop::before{content:"";position:absolute;left:-15px;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--c,var(--blue))}
+.stop .when{font-size:14px;color:var(--mute);white-space:nowrap}
+.stop h3{margin:2px 0 4px}
+.stop p{color:var(--mute);font-size:15px}
+.skills{display:grid;gap:16px}
+.skills h3{font-size:16px;margin-bottom:6px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p{opacity:.8;font-size:18px}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--bg);color:var(--ink)}
+.contact .btn:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+.contact .btn.solid:hover{background:var(--amber);border-color:var(--amber);color:#111}
+.addr{font-size:15px;opacity:.8;margin-top:10px;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+.stats div{display:flex;flex-direction:column;border-left:5px solid var(--green);padding-left:12px}
+.stats b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.stats span{font-size:14px;color:var(--mute)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pillars article{border-top:8px solid var(--c);padding-top:16px}
+.pillars p{color:var(--mute);margin-top:8px}
+.sub{font-size:26px;margin:44px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border-radius:16px;padding:22px;border-top:8px solid var(--c);display:flex;flex-direction:column}
+.card p{color:var(--mute);font-size:15px}
+.card .btn{margin-top:14px;align-self:flex-start;min-height:40px;font-size:15px}
+.more{margin-top:24px;color:var(--mute)}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:860px){.me{flex-direction:row;align-items:center;flex-wrap:wrap}.me img{width:120px;height:120px}.top,.proj,.xp,.contact .wrap{grid-template-columns:minmax(0,1fr)}.ctas{justify-content:flex-start}}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cases,.grid,.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{width:100%;display:flex;gap:18px;overflow-x:auto}.lede{font-size:17px}.fig{height:470px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Michael Galanaugh</b><span class="links"><a href="#approach">Approach</a> <a href="#projects">Projects</a> <a href="#experience">Experience</a> <a href="#contact">Contact</a></span></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Applied AI engineer who ships LLM workflows to production.</h1>
+      <p class="lede">I take AI from a promising demo to a tool a team relies on every day: benchmark the models, measure accuracy against real ground truth, and keep a human in the loop where confidence is low. Four years building production AI and data systems for a university endowment, an M.S. in Data Science, and a habit of shipping my own apps on the side.</p>
+      <div class="stats">
+        <div><b>4+ years</b><span>production AI, ML and data pipelines</span></div>
+        <div><b>M.S. Data Science</b><span>NJIT, 3.80 GPA</span></div>
+        <div><b>9 projects</b><span>live on my GitHub, from ML apps to APIs</span></div>
+      </div>
+    </div>
+    <div class="me">
+      <img src="headshot.jpg" alt="Michael Galanaugh" width="180" height="180">
+      <div class="ctas">
+      <a class="btn solid" href="#projects">See my projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/michael-galanaugh/">LinkedIn</a>
+      <a class="btn" href="https://github.com/mikeygman11">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="map">
+    <div class="fig" id="fig" role="img" aria-label="Route map: four of my projects run from their data source through a shared Python, SQL and API interchange to their result."><svg id="svg"></svg></div>
+    <div class="key" id="key"></div>
+  </div>
+</div></header>
+
+<section class="band" id="approach"><div class="wrap">
+  <h2>What I bring to an AI team</h2>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+  <h2>Projects and apps</h2>
+  <p class="lede" style="margin:-8px 0 28px">Apps, bots and backends I built, from side projects to graduate coursework.</p>
+  <div class="proj">
+    <article class="feature">
+      <h3>CardVault</h3>
+      <p class="note">Full-stack ML app, June 2026 to present</p>
+      <p>A sports card portfolio tracker for collectors and card businesses that prices cards like an analyst would, then hunts eBay for underpriced listings.</p>
+      <ul>
+        <li>Hedonic regression model estimates card values from grade, autograph, rookie status and scarcity, with 80% prediction intervals on projected sale prices.</li>
+        <li>Listing parser pulls player pedigree, rookie status, serial number and grade out of free-text eBay titles.</li>
+        <li>Deal finder flags listings priced 30% or more below fair value.</li>
+        <li>Collectors manage inventory, track profit and loss and trades, and see similar live listings.</li>
+      </ul>
+      <div class="chips"><span>Python</span><span>Regression</span><span>PostgreSQL (Neon)</span><span>eBay API</span><span>Vercel</span></div>
+      <p style="margin-top:18px"><a class="btn solid" href="https://gem-track-alpha.vercel.app/login">Open the live app</a></p>
+    </article>
+    <div class="side" id="side"></div>
+  </div>
+  <h3 class="sub">More projects</h3>
+  <div class="grid" id="grid"></div>
+  <p class="more">Plus smaller builds: Docker and DevOps exercises, FastAPI experiments, and the Java examples I wrote as a CS 113 teaching assistant. Everything is on <a href="https://github.com/mikeygman11">github.com/mikeygman11</a>.</p>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap xp">
+  <div>
+    <h2>Experience and education</h2>
+    <div id="stops"></div>
+  </div>
+  <div>
+    <h2>Toolkit</h2>
+    <div class="skills" id="skills"></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Looking for someone to get AI into production?</h2>
+    <p>I am open to remote Applied AI, machine learning engineering and data science roles across the US. The fastest way to reach me is email.</p>
+  </div>
+  <div>
+    <div class="ctas" style="justify-content:flex-start">
+      <a class="btn solid" href="mailto:michael.galanaugh11@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/michael-galanaugh/">LinkedIn</a>
+      <a class="btn" href="https://github.com/mikeygman11">GitHub</a>
+    </div>
+    <p class="addr">michael.galanaugh11@gmail.com</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Michael Galanaugh · Applied AI engineer and data scientist</div></footer>
+
+<script>
+{
+const lines=[
+  {c:"var(--green)",name:"CardVault pricing model",from:"Card attributes",stops:["Grade, auto, rookie","Hedonic regression"],to:"Fair value",metric:"80% prediction intervals"},
+  {c:"var(--amber)",name:"CardVault deal finder",from:"eBay listings",stops:["Title parser","Fair value check"],to:"Deal alerts",metric:"30%+ below fair value"},
+  {c:"var(--blue)",name:"Baller-Bot",from:"ESPN APIs",stops:["JSON parsing","Standings tables"],to:"Discord commands",metric:"NBA and NFL scores"},
+  {c:"var(--red)",name:"Baseball win predictor",from:"Baseball-Reference",stops:["Selenium scraper","Runs scored vs allowed"],to:"Projected win %",metric:"Every MLB team"}
+];
+const pillars=[
+  {c:"var(--green)",t:"LLM workflows in production",d:"I benchmark several models on the real task, pick on measured accuracy and cost, and deploy behind cloud functions that a business runs every day."},
+  {c:"var(--amber)",t:"Evaluation and human review",d:"I validate model output against hand-labelled ground truth, flag low-confidence results for a person to check, and only then let a workflow scale."},
+  {c:"var(--blue)",t:"Data engineering underneath",d:"Python, SQL and REST APIs to pull, clean, enrich and load the data that models and dashboards depend on. I also run AI training sessions so teams actually adopt the tools."}
+];
+const side=[
+  {c:"var(--blue)",t:"User Management API",w:"Python backend, 2025",d:"Extended a FastAPI user system with role-based access control: an admin role-change endpoint, an audit log of every change, and fixes to email verification and permission bugs, tracked through GitHub issues.",tags:["FastAPI","PostgreSQL","Alembic","Docker","GitHub Actions","pytest"],url:"https://github.com/mikeygman11/user_management",cta:"View the code"},
+  {c:"var(--red)",t:"Baller-Bot",w:"Discord bot, 2021",d:"A Discord bot that answers commands with live NBA and NFL scores, schedules and standings, pulled from ESPN's undocumented APIs and formatted into clean tables.",tags:["Python","REST APIs","JSON","Discord API"],url:"https://github.com/mikeygman11/baller-bot",cta:"View the code"}
+];
+const grid=[
+  {c:"var(--amber)",t:"Baseball win predictor",w:"Python, 2021",d:"Scrapes team batting and pitching stats from Baseball-Reference with Selenium and BeautifulSoup, then projects each MLB team's win percentage from runs scored and allowed.",tags:["Python","Selenium","pandas"],url:"https://github.com/mikeygman11/Baseball-Stats-Predictor"},
+  {c:"var(--green)",t:"Plugin calculator app",w:"Python, 2025",d:"A command-line calculator built like production software: a plugin system that loads commands at startup, pandas-backed history, configurable logging, and 95%+ test coverage.",tags:["Python","pandas","pytest","Design patterns"],url:"https://github.com/mikeygman11/IS601_Midterm"},
+  {c:"var(--blue)",t:"Event Manager API",w:"Python backend, 2025",d:"QA work on a FastAPI event management service: finding and fixing bugs, adding tests and running it in Docker with Nginx and PostgreSQL.",tags:["FastAPI","Docker","Nginx","pytest"],url:"https://github.com/mikeygman11/event_manager"},
+  {c:"var(--red)",t:"Stock Assist",w:"Java, 2020",d:"Takes any number of ticker symbols and scrapes Yahoo Finance for each company's name, share price, and dollar and percent change over the last trading day.",tags:["Java","Web scraping"],url:"https://github.com/mikeygman11/Stock-App"},
+  {c:"var(--amber)",t:"MLB stat leaders",w:"Python, 2020",d:"Reads a full season of MLB player stats from Excel and works out the league leaders in any category you ask for.",tags:["Python","xlrd","Data analysis"],url:"https://github.com/mikeygman11/Baseball-Statistics"},
+  {c:"var(--green)",t:"QR code service in Docker",w:"Python, 2025",d:"A containerised Python app that generates QR codes, with logging and a reproducible Docker build.",tags:["Python","Docker","Logging"],url:"https://github.com/mikeygman11/qr-docker"}
+];
+const stops=[
+  {c:"var(--blue)",w:"Jan 2025 to present",t:"Senior Analyst, Investment Technology",o:"Princeton University Investment Company",d:"Production LLM workflows, AI adoption and trainings, cloud data pipelines."},
+  {c:"var(--blue)",w:"Aug 2022 to Jan 2025",t:"Investment Technology Analyst",o:"Princeton University Investment Company",d:"Python automation, cloud data pipelines and data quality."},
+  {c:"var(--green)",w:"Dec 2025",t:"M.S. Data Science, Computational Track",o:"New Jersey Institute of Technology",d:"GPA 3.80"},
+  {c:"var(--green)",w:"May 2022",t:"B.S. Computer Science and Applied Mathematics",o:"NJIT, Albert Dorman Honors College",d:"GPA 3.91"},
+  {c:"var(--amber)",w:"Jun to Aug 2021",t:"Investment Technology Intern",o:"Princeton University Investment Company",d:"Python data extraction and Tableau reporting."}
+];
+const skills=[
+  ["Machine learning and AI","LLMs, prompt engineering, model evaluation, regression, classification, feature engineering, neural networks, PyTorch"],
+  ["Cloud and AI platforms","Azure Functions, Microsoft Foundry, Microsoft Fabric, SharePoint and Microsoft Graph API, Vercel"],
+  ["Languages","Python (pandas), SQL, R, JavaScript, Bash"],
+  ["Data engineering","ETL pipelines, PostgreSQL, PySpark, data warehousing, REST APIs, Git, Docker, Linux"],
+  ["Analytics","Tableau, Power BI, Bloomberg"]
+];
+const esc=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+document.getElementById("stops").innerHTML=stops.map(s=>`<div class="stop" style="--c:${s.c}"><div class="when">${esc(s.w)}</div><h3>${esc(s.t)}</h3><p>${esc(s.o)}<br>${esc(s.d)}</p></div>`).join("");
+document.getElementById("skills").innerHTML=skills.map(s=>`<div><h3>${esc(s[0])}</h3><div class="chips">${s[1].split(", ").map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+const card=(p,cls)=>`<article class="${cls}" style="--c:${p.c}"><h3>${esc(p.t)}</h3><p class="note">${esc(p.w)}</p><p>${esc(p.d)}</p><div class="chips">${p.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div><a class="btn" href="${esc(p.url)}">${esc(p.cta||"View the code")}</a></article>`;
+document.getElementById("pillars").innerHTML=pillars.map(p=>`<article style="--c:${p.c}"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join("");
+document.getElementById("side").innerHTML=side.map(p=>card(p,"card")).join("");
+document.getElementById("grid").innerHTML=grid.map(p=>card(p,"card")).join("");
+document.getElementById("key").innerHTML=lines.map(l=>`<span style="--c:${l.c}">${esc(l.name)}</span>`).join("");
+
+const s=document.getElementById("svg");
+const motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--bg)" stroke="${c}" stroke-width="4"/>`;
+const tok=(id,c,dur)=>motion?`<circle r="5" fill="${c}" stroke="var(--bg)" stroke-width="2"><animateMotion dur="${dur}s" repeatCount="indefinite" rotate="auto"><mpath href="#${id}"/></animateMotion></circle>`:"";
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  let out="";
+  if(W<600){
+    const gap=H/lines.length;
+    lines.forEach((l,i)=>{
+      const y=gap*i+gap*.62,x0=10,x1=W-10;
+      out+=`<path id="p${i}" d="M${x0} ${y}H${x1}" stroke="${l.c}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+      out+=dot(x0,y,l.c)+dot(W/2,y,l.c)+dot(x1,y,l.c)+tok("p"+i,l.c,6+i);
+      out+=`<text x="${x0}" y="${y-38}" class="k">${esc(l.from)} to ${esc(l.to)}</text>`;
+      out+=`<text x="${x0}" y="${y-18}" class="m">${esc(l.stops.join(", "))}</text>`;
+      out+=`<text x="${x1}" y="${y+30}" text-anchor="end" class="k">${esc(l.metric)}</text>`;
+    });
+  }else{
+    const n=lines.length,top=58,bot=H-40,rowGap=(bot-top)/(n-1),mid=(top+bot)/2,off=11;
+    const L=10,R=W-10,cx=W/2,tw=Math.max(60,W*.09);
+    lines.forEach((l,i)=>{
+      const y=top+rowGap*i,ty=mid+(i-(n-1)/2)*off,dy=Math.abs(y-ty);
+      const xa=cx-tw-dy,xb=cx+tw+dy;
+      const d=`M${L} ${y}H${xa}L${cx-tw} ${ty}H${cx+tw}L${xb} ${y}H${R}`;
+      out+=`<path d="${d}" stroke="var(--bg)" stroke-width="14" fill="none" stroke-linejoin="round"/>`;
+      out+=`<path id="p${i}" d="${d}" stroke="${l.c}" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const s1=(L+xa)/2+30,s2=(xb+R)/2-30;
+      out+=dot(L,y,l.c)+dot(s1,y,l.c)+dot(s2,y,l.c)+dot(R,y,l.c)+tok("p"+i,l.c,7+i*1.3);
+      out+=`<text x="${L}" y="${y-16}" class="k">${esc(l.from)}</text>`;
+      if(W>=860){out+=`<text x="${s1}" y="${y+28}" text-anchor="middle" class="m">${esc(l.stops[0])}</text><text x="${s2}" y="${y+28}" text-anchor="middle" class="m">${esc(l.stops[1])}</text>`;}
+      out+=`<text x="${R}" y="${y-34}" text-anchor="end" class="k">${esc(l.to)}</text><text x="${R}" y="${y-16}" text-anchor="end" class="m">${esc(l.metric)}</text>`;
+    });
+    const hh=n*off+16;
+    out+=`<rect x="${cx-34}" y="${mid-hh/2}" width="68" height="${hh}" rx="${34}" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>`;
+    out+=`<text x="${cx}" y="${mid-hh/2-14}" text-anchor="middle" class="k">Python · SQL · APIs</text>`;
+  }
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
