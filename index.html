@@ -4,198 +4,229 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Galanaugh | Applied AI Engineer</title>
-<meta name="claude:search" content="A simple personal homepage for a machine learning and applied AI engineer. One column of plain text: a short intro with a photo, a dated list of projects with links to code, work history, education, skills and contact details. Looks like a classic developer's personal website.">
-<meta name="description" content="Michael Galanaugh builds machine learning and LLM tools. Projects, work history and contact.">
+<meta name="claude:search" content="A personal homepage for a machine learning and applied AI engineer. A deep blue header with photo and a row of section buttons, then highlights with large figures, a featured project, a list of other projects with code links, work history, education, skills and contact. Looks like a developer's portfolio or online resume.">
+<meta name="description" content="Michael Galanaugh builds machine learning and LLM tools. Highlights, projects, work history and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1a1a1a,#e8e8e8);--mute:light-dark(#5f5f5f,#a0a0a0);--rule:light-dark(#e6e6e6,#2a2a2a);--link:light-dark(#1f4fd1,#8fb0ff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--ink:light-dark(#16191d,#e9ecef);--mute:light-dark(#5b6168,#a2a9b1);--rule:light-dark(#e4e7eb,#2a2f35);--soft:light-dark(#f5f6f8,#181c20);--navy:#0f2b46;--accent:light-dark(#d9480f,#ff8a4c);--link:light-dark(#1f4fd1,#8fb0ff)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:56px 20px 40px}
 a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
-h1{font-size:34px;line-height:1.15;font-weight:600;margin:0}
-h2{font-size:15px;font-weight:600;color:var(--mute);margin:56px 0 18px;padding-top:14px;border-top:1px solid var(--rule)}
-h3{font-size:17px;font-weight:600;margin:0}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
+h2{font-size:28px;font-weight:700;margin-bottom:22px}
+h3{font-size:18px;font-weight:600}
 p{margin:0 0 14px}
-header{display:flex;gap:22px;align-items:center;margin-bottom:28px}
-header img{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none}
-header p{margin:4px 0 0;color:var(--mute)}
-.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:20px}
-.row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 20px;margin-bottom:26px}
-.row .yr{color:var(--mute);font-size:15px;padding-top:1px}
-.row p{margin:4px 0 0}
-.row .meta{color:var(--mute);font-size:15px}
-.skills p{margin-bottom:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+section.soft{background:var(--soft)}
+
+.top{background:var(--navy);color:#fff;padding:56px 0 48px}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+.intro img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.9)}
+.top h1{font-size:44px;font-weight:700;letter-spacing:-.01em}
+.top .role{font-size:20px;color:#c9d6e3;margin:6px 0 16px}
+.top p{color:#e4ebf2;max-width:60ch}
+.top a{color:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.btn{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.cta{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.win b{display:block;font-size:40px;line-height:1.1;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.win p{margin:6px 0 0;color:var(--mute);font-size:16px}
+.win strong{color:var(--ink);font-weight:600}
+
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:30px;margin-bottom:36px}
+.feature h3{font-size:24px;margin-bottom:4px}
+.feature .tag{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px}
+.feature ul{margin:0;padding-left:20px}
+.feature li{margin-bottom:8px}
+.facts{border-left:3px solid var(--accent);padding-left:20px;display:grid;gap:16px;align-content:start}
+.facts b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+.facts span{color:var(--mute);font-size:15px}
+.meta{color:var(--mute);font-size:15px}
+.feature .go{margin-top:18px}
+
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.item{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:22px}
+.item .yr{font-size:14px;color:var(--mute)}
+.item h3{margin:2px 0 8px}
+.item p{font-size:16px}
+.item .meta{margin:0}
+.more{margin-top:24px;color:var(--mute)}
+
+.jobs{display:grid;gap:30px}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px}
+.job .yr{color:var(--mute);font-size:15px;padding-top:2px}
+.job ul{margin:10px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.edu{display:grid;gap:20px}
+.skills p{margin-bottom:10px}
 .skills b{font-weight:600}
-footer{max-width:720px;margin:0 auto;padding:20px 20px 48px;color:var(--mute);font-size:14px}
-@media(max-width:560px){body{font-size:16px}main{padding-top:36px}h1{font-size:28px}header{align-items:flex-start}header img{width:72px;height:72px}.row{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:var(--navy);color:#fff}
+.contact p{color:#e4ebf2;font-size:19px;max-width:60ch}
+.contact a{color:#fff}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.contact .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.contact .btn.cta{background:var(--accent);border-color:var(--accent)}
+footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
+
+@media(max-width:820px){.wins,.list,.cols,.feature{grid-template-columns:minmax(0,1fr)}.cols{gap:20px}.facts{border-left:0;border-top:3px solid var(--accent);padding:16px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:16px}.top{padding:36px 0 32px}.intro{grid-template-columns:minmax(0,1fr);gap:18px}.intro img{width:104px;height:104px}.top h1{font-size:34px}.top .role{font-size:18px}section{padding:44px 0}h2{font-size:24px}.win b{font-size:34px}.feature{padding:22px}.facts{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav .wrap{flex-wrap:wrap;gap:6px}.btn{padding:0 12px;font-size:14px}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="headshot.jpg" alt="Michael Galanaugh" width="92" height="92">
-    <div>
-      <h1>Michael Galanaugh</h1>
-      <p>Machine learning and applied AI engineer</p>
-    </div>
-  </header>
 
-  <p>Hi, I'm Michael. I build machine learning and LLM tools that people at work actually use.</p>
-  <p>For the past four years I've been on the investment technology team at the Princeton University Investment Company. A lot of the job is taking something people do by hand, automating it, and making sure the output is right before anyone relies on it. Lately that's mostly LLM work: picking the right model for a task, checking what it produces against answers we know are correct, and routing anything it isn't sure about to a person.</p>
-  <p>I finished my M.S. in Data Science at NJIT in December 2025. Most of my side projects start with sports, which is how I ended up writing a pricing model for trading cards.</p>
-  <p>I'm looking for a remote applied AI or ML engineering role. If that's something you're hiring for, <a href="#contact">I'd like to hear from you</a>.</p>
-
-  <div class="links">
-    <a href="#projects">Projects</a>
-    <a href="#work">Work</a>
-    <a href="https://github.com/mikeygman11">GitHub</a>
-    <a href="https://www.linkedin.com/in/michael-galanaugh/">LinkedIn</a>
-    <a href="mailto:michael.galanaugh11@gmail.com">Email</a>
+<header class="top"><div class="wrap intro">
+  <img src="headshot.jpg" alt="Michael Galanaugh" width="150" height="150">
+  <div>
+    <h1>Michael Galanaugh</h1>
+    <div class="role">Machine learning and applied AI engineer</div>
+    <p>I build machine learning and LLM tools that people at work actually use. For the past four years I've been on the investment technology team at the Princeton University Investment Company, turning manual work into automated pipelines and making sure the output is right before anyone relies on it.</p>
+    <p>I'm looking for a remote applied AI or ML engineering role. If you're hiring for one, <a href="#contact">I'd like to hear from you</a>.</p>
   </div>
+</div></header>
 
-  <h2 id="projects">Projects</h2>
+<nav aria-label="Sections"><div class="wrap" id="nav">
+  <a class="btn" href="#highlights">Highlights</a>
+  <a class="btn" href="#projects">Projects</a>
+  <a class="btn" href="#experience">Experience</a>
+  <a class="btn" href="#education">Education</a>
+  <a class="btn" href="#skills">Skills</a>
+  <a class="btn cta" href="#contact">Contact</a>
+</div></nav>
 
-  <div class="row">
-    <div class="yr">2026</div>
+<main>
+<section id="highlights"><div class="wrap">
+  <h2>Highlights</h2>
+  <div class="wins">
+    <div class="win"><b>1,900+</b><p><strong>Meeting notes transcribed by an LLM pipeline I built.</strong> I tested four models, deployed the best one, and checked it against 100 hand-typed pages.</p></div>
+    <div class="win"><b>95%</b><p><strong>Word accuracy on handwritten notes.</strong> Low-confidence pages get flagged and corrected instead of slipping through.</p></div>
+    <div class="win"><b>~30 hrs</b><p><strong>Of manual document work saved every week</strong> by an Azure Function that pulls, cleans and files documents automatically.</p></div>
+    <div class="win"><b>~$10K</b><p><strong>A year saved</strong> by replacing a paid data vendor with my own quarterly SEC filing scraper.</p></div>
+    <div class="win"><b>1,000+</b><p><strong>Funds tracked in a sourcing pipeline</strong> that replaced a scattered manual process for the investment team.</p></div>
+    <div class="win"><b>3.80 / 3.91</b><p><strong>GPA for my M.S. in Data Science and B.S. in CS and Applied Math</strong> at NJIT, Honors College.</p></div>
+  </div>
+</div></section>
+
+<section class="soft" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="feature">
     <div>
       <h3>CardVault</h3>
-      <p>A portfolio tracker for sports card collectors. The part I care most about is pricing. A hedonic regression estimates what a card should sell for from its grade, autograph, rookie status and print run, and gives an 80% prediction interval so you can see how much to trust the number. It also reads eBay listing titles, pulls out the same details, and flags anything listed at least 30% under its estimated value.</p>
-      <p class="meta">Python, PostgreSQL (Neon), eBay API, Vercel · <a href="https://gem-track-alpha.vercel.app/login">Live app</a></p>
+      <div class="tag">Side project · 2026 · live</div>
+      <p>A portfolio tracker for sports card collectors. The part I care most about is pricing.</p>
+      <ul>
+        <li>A hedonic regression estimates what a card should sell for from its grade, autograph, rookie status and print run.</li>
+        <li>Every estimate comes with an 80% prediction interval, so you can see how much to trust the number.</li>
+        <li>It reads eBay listing titles, pulls out the same details, and flags anything listed at least 30% under its estimated value.</li>
+        <li>Collectors track their inventory, profit and loss, and trades in one place.</li>
+      </ul>
+      <p class="meta" style="margin-top:14px">Python, PostgreSQL (Neon), eBay API, Vercel</p>
+      <a class="btn cta go" href="https://gem-track-alpha.vercel.app/login">Open the live app</a>
+    </div>
+    <div class="facts">
+      <div><b>80%</b><span>prediction intervals on every price</span></div>
+      <div><b>30%+</b><span>below fair value triggers a deal alert</span></div>
+      <div><b>Full stack</b><span>model, database, eBay feed and web app, built solo</span></div>
+    </div>
+  </article>
+  <div class="list" id="list"></div>
+  <p class="more">There's more on <a href="https://github.com/mikeygman11">my GitHub</a>, including Docker coursework and the Java examples I wrote as a CS 113 teaching assistant.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="jobs">
+    <div class="job">
+      <div class="yr">Aug 2022 to now</div>
+      <div>
+        <h3>Investment Technology, Senior Analyst (since Jan 2025)</h3>
+        <div class="meta">Princeton University Investment Company</div>
+        <ul>
+          <li>Built and deployed LLM workflows for transcription, summarization, translation and data extraction, and ran quarterly AI trainings for the firm.</li>
+          <li>Automated document retrieval and filing with Azure Functions and the Microsoft Graph API.</li>
+          <li>Built a fund sourcing pipeline in Python and an SEC filing scraper that replaced a paid vendor.</li>
+          <li>Cleaned up tens of thousands of company records by matching them against Bloomberg and Crunchbase.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="yr">Summer 2021</div>
+      <div>
+        <h3>Investment Technology Intern</h3>
+        <div class="meta">Princeton University Investment Company</div>
+        <ul>
+          <li>Pulled fund terms out of 200+ private equity PDFs with Python and loaded them into the research system.</li>
+          <li>Built a Tableau dashboard to monitor automated jobs, saving 2 to 3 hours of manual checks a day.</li>
+        </ul>
+      </div>
     </div>
   </div>
+</div></section>
 
-  <div class="row">
-    <div class="yr">2025</div>
-    <div>
-      <h3>User management API</h3>
-      <p>A grad school project on an existing FastAPI codebase. I added role-based access control so admins can change another user's role, logged every change to an audit table, and fixed several bugs along the way, including broken email verification links.</p>
-      <p class="meta">FastAPI, PostgreSQL, Alembic, Docker, pytest, GitHub Actions · <a href="https://github.com/mikeygman11/user_management">Code</a></p>
+<section class="soft"><div class="wrap cols">
+  <div id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div><h3>M.S. Data Science, Computational Track</h3><div class="meta">New Jersey Institute of Technology · Dec 2025 · GPA 3.80</div></div>
+      <div><h3>B.S. Computer Science and Applied Mathematics</h3><div class="meta">NJIT, Albert Dorman Honors College · May 2022 · GPA 3.91</div></div>
     </div>
   </div>
-
-  <div class="row">
-    <div class="yr">2025</div>
-    <div>
-      <h3>Plugin calculator</h3>
-      <p>A command-line calculator. That sounds boring, but the point was the structure. Commands load as plugins, history is stored with pandas, logging is configurable, and tests cover over 95% of the code.</p>
-      <p class="meta">Python, pandas, pytest · <a href="https://github.com/mikeygman11/IS601_Midterm">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2025</div>
-    <div>
-      <h3>Event manager</h3>
-      <p>Bug fixes and new tests on a FastAPI event management app that runs in Docker behind Nginx.</p>
-      <p class="meta">FastAPI, Docker, Nginx, pytest · <a href="https://github.com/mikeygman11/event_manager">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2025</div>
-    <div>
-      <h3>QR code generator</h3>
-      <p>A small Python service, packaged in Docker, that generates QR codes and logs each request.</p>
-      <p class="meta">Python, Docker · <a href="https://github.com/mikeygman11/qr-docker">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2021</div>
-    <div>
-      <h3>Baseball win predictor</h3>
-      <p>Scrapes team hitting and pitching stats from Baseball-Reference, then estimates each MLB team's win percentage from runs scored and runs allowed, using the Pythagorean expectation.</p>
-      <p class="meta">Python, Selenium, BeautifulSoup, pandas · <a href="https://github.com/mikeygman11/Baseball-Stats-Predictor">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2021</div>
-    <div>
-      <h3>Baller-Bot</h3>
-      <p>A Discord bot that answers commands with NBA and NFL scores, schedules and standings. ESPN doesn't document these APIs, so most of the work was finding the right endpoints and making sense of the JSON they return.</p>
-      <p class="meta">Python, Discord API, ESPN API · <a href="https://github.com/mikeygman11/baller-bot">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2020</div>
-    <div>
-      <h3>MLB stat leaders</h3>
-      <p>Reads a season of MLB player stats from a spreadsheet and lists the league leaders in whatever category you ask for.</p>
-      <p class="meta">Python · <a href="https://github.com/mikeygman11/Baseball-Statistics">Code</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="yr">2020</div>
-    <div>
-      <h3>Stock Assist</h3>
-      <p>One of the first programs I wrote. You give it ticker symbols and it pulls each company's share price and daily change from Yahoo Finance.</p>
-      <p class="meta">Java · <a href="https://github.com/mikeygman11/Stock-App">Code</a></p>
-    </div>
-  </div>
-
-  <p class="meta" style="color:var(--mute)">There's more on <a href="https://github.com/mikeygman11">my GitHub</a>, including Docker coursework and the Java examples I wrote as a CS 113 teaching assistant.</p>
-
-  <h2 id="work">Work</h2>
-
-  <div class="row">
-    <div class="yr">2025–now</div>
-    <div>
-      <h3>Senior Analyst, Investment Technology</h3>
-      <p class="meta">Princeton University Investment Company</p>
-    </div>
-  </div>
-  <div class="row">
-    <div class="yr">2022–2025</div>
-    <div>
-      <h3>Investment Technology Analyst</h3>
-      <p class="meta">Princeton University Investment Company</p>
-    </div>
-  </div>
-  <div class="row">
-    <div class="yr">2021</div>
-    <div>
-      <h3>Investment Technology Intern</h3>
-      <p class="meta">Princeton University Investment Company</p>
-    </div>
-  </div>
-
-  <h2>Education</h2>
-
-  <div class="row">
-    <div class="yr">2025</div>
-    <div>
-      <h3>M.S. Data Science, Computational Track</h3>
-      <p class="meta">New Jersey Institute of Technology · GPA 3.80</p>
-    </div>
-  </div>
-  <div class="row">
-    <div class="yr">2022</div>
-    <div>
-      <h3>B.S. Computer Science and Applied Mathematics</h3>
-      <p class="meta">NJIT, Albert Dorman Honors College · GPA 3.91</p>
-    </div>
-  </div>
-
-  <h2>Tools I use</h2>
-  <div class="skills">
+  <div id="skills" class="skills">
+    <h2>Skills</h2>
     <p><b>Day to day:</b> Python, pandas, SQL, PostgreSQL, Git</p>
     <p><b>Machine learning:</b> LLMs and prompt engineering, model evaluation, regression and classification, PyTorch</p>
     <p><b>Cloud:</b> Azure Functions, Microsoft Foundry, Microsoft Fabric, Microsoft Graph API, Vercel, Docker</p>
     <p><b>Also:</b> R, JavaScript, PySpark, Tableau, Power BI, Bloomberg</p>
   </div>
+</div></section>
 
-  <h2 id="contact">Contact</h2>
-  <p>Email is the best way to reach me: <a href="mailto:michael.galanaugh11@gmail.com">michael.galanaugh11@gmail.com</a>. I'm also on <a href="https://www.linkedin.com/in/michael-galanaugh/">LinkedIn</a> and <a href="https://github.com/mikeygman11">GitHub</a>.</p>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>Email is the best way to reach me: <a href="mailto:michael.galanaugh11@gmail.com">michael.galanaugh11@gmail.com</a>.</p>
+  <div class="row">
+    <a class="btn cta" href="mailto:michael.galanaugh11@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/michael-galanaugh/">LinkedIn</a>
+    <a class="btn" href="https://github.com/mikeygman11">GitHub</a>
+  </div>
+</div></section>
 </main>
 <footer>© 2026 Michael Galanaugh</footer>
+
+<script>
+{
+const projects=[
+  ["2025","User management API","A grad school project on an existing FastAPI codebase. I added role-based access control so admins can change another user's role, logged every change to an audit table, and fixed several bugs, including broken email verification links.","FastAPI, PostgreSQL, Alembic, Docker, pytest, GitHub Actions","https://github.com/mikeygman11/user_management"],
+  ["2021","Baller-Bot","A Discord bot that answers commands with NBA and NFL scores, schedules and standings. ESPN doesn't document these APIs, so most of the work was finding the right endpoints and making sense of the JSON.","Python, Discord API, ESPN API","https://github.com/mikeygman11/baller-bot"],
+  ["2021","Baseball win predictor","Scrapes team hitting and pitching stats from Baseball-Reference, then estimates each MLB team's win percentage from runs scored and allowed, using the Pythagorean expectation.","Python, Selenium, BeautifulSoup, pandas","https://github.com/mikeygman11/Baseball-Stats-Predictor"],
+  ["2025","Plugin calculator","A command-line calculator. That sounds boring, but the point was the structure: commands load as plugins, history is stored with pandas, and tests cover over 95% of the code.","Python, pandas, pytest","https://github.com/mikeygman11/IS601_Midterm"],
+  ["2025","Event manager","Bug fixes and new tests on a FastAPI event management app that runs in Docker behind Nginx.","FastAPI, Docker, Nginx, pytest","https://github.com/mikeygman11/event_manager"],
+  ["2025","QR code generator","A small Python service, packaged in Docker, that generates QR codes and logs each request.","Python, Docker","https://github.com/mikeygman11/qr-docker"],
+  ["2020","MLB stat leaders","Reads a season of MLB player stats from a spreadsheet and lists the league leaders in whatever category you ask for.","Python","https://github.com/mikeygman11/Baseball-Statistics"],
+  ["2020","Stock Assist","One of the first programs I wrote. Give it ticker symbols and it pulls each company's share price and daily change from Yahoo Finance.","Java","https://github.com/mikeygman11/Stock-App"]
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("list").innerHTML=projects.map(([y,t,d,s,u])=>`<article class="item"><div class="yr">${y}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><p class="meta">${esc(s)} · <a href="${u}">Code</a></p></article>`).join("");
+
+const links=[...document.querySelectorAll("#nav a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id&&!a.classList.contains("cta")))}},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(s=>s&&spy.observe(s));
+}
+</script>
 </body>
 </html>
