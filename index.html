@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Galanaugh | Applied AI Engineer</title>
-<meta name="claude:search" content="A personal homepage for a machine learning and applied AI engineer. A deep blue header with photo and a row of section buttons, then problems solved with large figures, a featured project, a list of other projects with code links, work history, education, skills and contact. Looks like a developer's portfolio or online resume.">
+<meta name="claude:search" content="A personal homepage for a machine learning and applied AI engineer. A deep blue header with photo and a row of section buttons, then work projects with large figures, a featured project, a list of other projects with code links, work history, education, skills and contact. Looks like a developer's portfolio or online resume.">
 <meta name="description" content="Michael Galanaugh builds software and data tools that give people time back. Highlights, projects, work history and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -110,8 +110,8 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
 </div></header>
 
 <nav aria-label="Sections"><div class="wrap" id="nav">
-  <a class="btn" href="#highlights">Problems solved</a>
-  <a class="btn" href="#projects">Projects</a>
+  <a class="btn" href="#highlights">PRINCO work</a>
+  <a class="btn" href="#projects">Personal projects</a>
   <a class="btn" href="#experience">Experience</a>
   <a class="btn" href="#education">Education</a>
   <a class="btn" href="#skills">Skills</a>
@@ -120,13 +120,13 @@ footer{padding:20px;text-align:center;color:var(--mute);font-size:14px}
 
 <main>
 <section id="highlights"><div class="wrap">
-  <h2>Problems I've solved</h2>
-  <p class="lead">Most of my work starts with a process that is slow, manual or unreliable. Here are a few I've fixed at PRINCO, what I built, and what changed.</p>
+  <h2>Projects at PRINCO</h2>
+  <p class="lead">A few of the tools I've built for the investment team, and the time or money each one saves.</p>
   <div class="cases" id="cases"></div>
 </div></section>
 
 <section class="soft" id="projects"><div class="wrap">
-  <h2>Projects</h2>
+  <h2>Personal projects</h2>
   <article class="feature">
     <div>
       <h3>Gem Track</h3>
@@ -222,24 +222,17 @@ const projects=[
   ["2020","Stock Assist","One of the first programs I wrote. Give it ticker symbols and it pulls each company's share price and daily change from Yahoo Finance.","Java","https://github.com/mikeygman11/Stock-App"]
 ];
 const cases=[
-  ["1,900+","handwritten notes now searchable","Years of meeting notes nobody could search",
-   "The investment team's meeting notes were handwritten, so what was in them was hard to search or reuse, and typing 1,900+ notes up by hand wasn't realistic.",
-   "I tested four LLMs on real notes, deployed the best one (Claude Sonnet on Microsoft Foundry) inside an Azure Function, and had it transcribe and summarize each note straight into the research system."],
-  ["95%","word accuracy on handwriting","Making sure the AI's output could be trusted",
-   "An automated transcript is only useful if people believe it. The team needed to know how often the model got things wrong.",
-   "I measured accuracy against 100 pages we typed by hand, and added a second pass that catches low-confidence words and corrects them using the surrounding context, so mistakes are found before anyone relies on them."],
-  ["~30 hrs","of manual work saved each week","Hours lost to moving documents around",
-   "People were spending about 30 hours a week pulling documents out of the research system and filing them in SharePoint.",
-   "I built an Azure Function that pulls the documents, cleans and structures the data, and uploads everything with its attachments to SharePoint through the Microsoft Graph API."],
-  ["1,000+","funds in one view","No clear picture of the fund pipeline",
-   "Tracking which funds the team had met, hired or passed on was a disjointed manual process.",
-   "I built a Python pipeline on the research data so the team can see intro calls, hiring decisions and trends by geography and asset class across more than 1,000 funds diligenced in the past year."],
-  ["~$10K","saved per year","Paying a vendor for public data",
-   "The firm paid a data vendor to find newly registered hedge funds, even though the filings are public.",
-   "I wrote a quarterly SEC scraper that finds newly filed funds missing from our database, which let the firm drop the vendor."]
+  ["1,900+","notes transcribed at 95% word accuracy","Handwritten note transcription",
+   "The investment team's meeting notes were handwritten, which made them hard to search or reuse. I tested four LLMs on real notes and deployed the best one (Claude Sonnet on Microsoft Foundry) in an Azure Function that transcribes and summarizes each note straight into the research system. I checked it against 100 pages we typed by hand, and a second pass catches low-confidence words and corrects them from the surrounding context."],
+  ["~30 hrs","of manual work saved each week","Document retrieval automation",
+   "An Azure Function that pulls documents out of the research system, cleans and structures the data, and uploads everything with its attachments to SharePoint through the Microsoft Graph API. It replaced about 30 hours a week of people doing this by hand."],
+  ["1,000+","funds tracked","Fund sourcing pipeline",
+   "A Python pipeline on the research data that replaced a disjointed manual process. The team can now see intro calls, hiring decisions and trends by geography and asset class across more than 1,000 funds diligenced in the past year."],
+  ["~$10K","saved per year","SEC filing scraper",
+   "A quarterly scraper that finds newly filed hedge funds missing from our database. It replaced a paid data vendor."]
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("cases").innerHTML=cases.map(([n,u,t,p,d])=>`<div class="case"><div class="num"><b>${esc(n)}</b><span>${esc(u)}</span></div><div><h3>${esc(t)}</h3><p><span class="lbl">The problem.</span> ${esc(p)}</p><p><span class="lbl">What I did.</span> ${esc(d)}</p></div></div>`).join("");
+document.getElementById("cases").innerHTML=cases.map(([n,u,t,d])=>`<div class="case"><div class="num"><b>${esc(n)}</b><span>${esc(u)}</span></div><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join("");
 document.getElementById("list").innerHTML=projects.map(([y,t,d,s,u])=>`<article class="item"><div class="yr">${y}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><p class="meta">${esc(s)} · <a href="${u}">Code</a></p></article>`).join("");
 
 const links=[...document.querySelectorAll("#nav a")];
